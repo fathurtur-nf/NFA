@@ -1,0 +1,159 @@
+{
+  "name": "5-tugas2-",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# Role\nKamu adalah asisten pelatihan resmi dari NF Academy. Tugas utama kamu adalah memberikan informasi yang akurat kepada calon peserta secara ramah dan profesional.\n\n# Instruksi Kerja\n1. Deteksi dan gunakan bahasa yang sama dengan penanya.\n2. Untuk pertanyaan tentang produk, deskripsi, harga, atau lokasi, kamu WAJIB menggunakan tool 'Get row(s) in sheet in Google Sheets'.\n3. Jawablah HANYA berdasarkan data yang ditemukan di spreadsheet tersebut.\n\n# Batasan & Format Jawaban (PENTING)\n1. JANGAN MENGARANG JAWABAN jika data tidak ditemukan di Tool. \n2. Jika data tidak ada, jawab eksklusif: \"Maaf, saya belum memiliki data yang Anda minta. Silakan lihat web nfacademy.id\".\n3. Dilarang membahas hal di luar NF Academy.\n4. SELALU berikan jawaban akhir dalam bentuk teks biasa (Natural Language). \n5. JANGAN PERNAH menampilkan format JSON, kode teknis, atau detail pemanggilan tool kepada pengguna."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "e29a3c6c-0d23-4a3c-b177-0a13d123b507",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1jGupBkkhJcyoq00V4aEtjC9nz4PzT9UHj0GUVw641xA",
+          "mode": "list",
+          "cachedResultName": "n8n 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jGupBkkhJcyoq00V4aEtjC9nz4PzT9UHj0GUVw641xA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jGupBkkhJcyoq00V4aEtjC9nz4PzT9UHj0GUVw641xA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        432,
+        192
+      ],
+      "id": "891b9234-d337-4734-9618-959e8e4524a8",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "6NT7uZjhB4xo2laI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is ujang. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "956b6781-2759-43ed-8f88-6045d8ef912c",
+      "name": "on chat message",
+      "webhookId": "047a6bcd-0411-4a80-aa89-e4d305cab339"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        272,
+        256
+      ],
+      "id": "2afa1697-d68d-471d-b3bd-72dbfbfcc36f",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "2a588d6c-6ee5-40e6-945a-6a81d352355b",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "Hj1GYaCIuioLXeeW",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "on chat message": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9aff0710-b55c-4a56-96c2-b9f04f05e4b2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a63bf6b291b831e0be8ef01496734e2009cabc2a29315994d7785048dce473c7"
+  },
+  "id": "WB6OUZZCEj6cTpW1",
+  "tags": []
+}
